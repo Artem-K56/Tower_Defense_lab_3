@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Tower_Defense_lab_3/Tower_Defense_lab_3.vcxproj" Id="dc8b167a-bcbf-4bf0-b052-5e8b9037048e" />
+</Solution>
