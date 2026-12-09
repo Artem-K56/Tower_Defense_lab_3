@@ -12,9 +12,7 @@ public:
     ControlPlayer(int valueX, int valueY);
     ~ControlPlayer();
     Position Get_Pos();
-    bool checkBorder(Position newPos);
-    void checkMove(Position newPos);
     char movePlayer();
+    bool tryMove(int dx, int dy);
 
-   
 };

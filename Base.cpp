@@ -1,11 +1,38 @@
-// Base.cpp
-#include "Base.h"
-// всё уже = default в заголовке, ничего писать не нужно
+﻿#include "Base.h"
 
-class Base {
-private:
-    int max_health = 0;
-    int health = 0;
-public:
-    Base() = default;
-};
+Base::Base() {
+	this->pos.Set_Pos_X(1);
+	this->pos.Set_Pos_Y(1);
+	this->max_health = 20;
+	this->health = 20;
+	this->is_destroyed = false;
+}
+
+Base::Base(int x, int y, int max_health, int health, bool is_destroyed) {
+	this->pos.Set_Pos_X(x);
+	this->pos.Set_Pos_Y(y);
+	this->max_health = max_health;
+	this->health = health;
+	this->is_destroyed = is_destroyed;
+}
+
+Base::~Base() {
+
+}
+
+Position Base::Get_Pos() { return this->pos; }
+
+bool Base::Get_Is_Destroyed() { return this->is_destroyed; }
+
+void Base::Set_Pos(Position position) {
+	this->pos.Set_Pos_X(position.Get_Pos_X());
+	this->pos.Set_Pos_Y(position.Get_Pos_Y());
+}
+
+int Base::Get_Max_Health() const { return this->max_health; }
+int Base::Get_Health() const { return this->health; }
+
+void Base::Set_Max_Health(int max_health) { this->max_health = max_health; }
+void Base::Set_Health(int health) { this->health = health; }
+
+void Base::Set_Is_Destroyed(bool is_destroyed) { this->is_destroyed = is_destroyed; }
