@@ -10,8 +10,6 @@ private:
     int score;      
     int gold;
 
-
-
 public:
     Enemy();
     Enemy(int x, int y, int health, int score, int gold);

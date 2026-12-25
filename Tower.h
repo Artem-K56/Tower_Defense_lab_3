@@ -34,7 +34,4 @@ public:
 
     int FindTarget(const std::vector<Enemy>& enemies) const;
     void Attack(Enemy& target) const;
-
-
-
 };

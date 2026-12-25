@@ -28,13 +28,13 @@ Map Game::Get_Map() const { return this->map; }
 
 int Game::Get_PlayerGold() const { return this->playerGold; }
 
-void Game::SpendGold(int amount) { this->playerGold -= amount; }
+void Game::SpendGold(int gold) { this->playerGold -= gold; }
 
-void Game::AddGold(int amount) { this->playerGold += amount; }
+void Game::AddGold(int gold) { this->playerGold += gold; }
 
 int Game::Get_PlayerScore() const { return this->playerScore; }
 
-void Game::AddScore(int amount) { this->playerScore += amount; }
+void Game::AddScore(int score) { this->playerScore += score; }
 
 bool Game::checkVictory() {
     if (enemies.empty()) {

@@ -26,11 +26,12 @@ public:
 
     bool Get_Game_Is_Over() const;
     Map  Get_Map() const;
-    int Get_PlayerGold() const; 
-    void SpendGold(int amount); 
-    void AddGold(int amount);
+    int Get_PlayerGold() const;
     int Get_PlayerScore() const;
-    void AddScore(int amount);
+
+    void SpendGold(int gold); 
+    void AddGold(int gold);
+    void AddScore(int score);
     bool checkVictory();
     void Update();
 };

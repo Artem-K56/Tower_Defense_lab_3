@@ -1,6 +1,5 @@
 ﻿#include "ControlPlayer.h"
 #include <conio.h> 
-#include <iostream>
 
 ControlPlayer::ControlPlayer() {
     this->pos.Set_Pos_X(1);
@@ -16,8 +15,19 @@ ControlPlayer::~ControlPlayer() {
 
 }
 
-Position ControlPlayer::Get_Pos(){ return this->pos; }
+Position ControlPlayer::Get_Pos() const { return this->pos; }
 
+void ControlPlayer::Set_Pos(Position position) {
+    if (!checkBorder(position)) {
+        this->pos.Set_Pos_X(position.Get_Pos_X());
+        this->pos.Set_Pos_Y(position.Get_Pos_Y());
+    }
+}
+
+bool ControlPlayer::checkBorder(Position position) const {
+    return (position.Get_Pos_X() < MIN_X || position.Get_Pos_X() >= MAX_X||
+        position.Get_Pos_Y() < MIN_Y || position.Get_Pos_Y() >= MAX_Y);
+}
 
 char ControlPlayer::movePlayer() {
     if (_kbhit()) {
@@ -40,8 +50,7 @@ bool ControlPlayer::tryMove(int dx, int dy) {
     newPos.Set_Pos_X(newPos.Get_Pos_X() + dx);
     newPos.Set_Pos_Y(newPos.Get_Pos_Y() + dy);
 
-    if (newPos.Get_Pos_X() < 1 || newPos.Get_Pos_X() >= 9 ||
-        newPos.Get_Pos_Y() < 0 || newPos.Get_Pos_Y() >= 5) {
+    if (checkBorder(newPos)) {
         return false; 
     }
 

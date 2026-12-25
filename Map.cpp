@@ -62,7 +62,7 @@ void Map::Print_Map() const {
             case Type::TOWER: std::cout << "T | "; break;
             case Type::ENEMY: std::cout << "E | "; break;
             case Type::BASE:  std::cout << "B | "; break;
-            case Type::PLAYER:std::cout << "P | "; break;
+            default:          std::cout << "? |;"; break;
             }
         }
         std::cout << "\n";

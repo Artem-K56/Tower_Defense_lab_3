@@ -16,10 +16,11 @@ public:
 
     Map();
 	~Map();
+
 	void Set_Enemy(Position pos);
 	void Set_Tower(Position pos);
+
 	void Clear_Cell(Position pos);
 	bool Is_Empty(Position pos) const;
-
 	void Print_Map() const;
 };

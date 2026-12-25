@@ -20,19 +20,21 @@ Base::~Base() {
 
 }
 
-Position Base::Get_Pos() { return this->pos; }
-
-bool Base::Get_Is_Destroyed() { return this->is_destroyed; }
+Position Base::Get_Pos() const { return this->pos; }
 
 void Base::Set_Pos(Position position) {
 	this->pos.Set_Pos_X(position.Get_Pos_X());
 	this->pos.Set_Pos_Y(position.Get_Pos_Y());
 }
 
-int Base::Get_Max_Health() const { return this->max_health; }
-int Base::Get_Health() const { return this->health; }
-
-void Base::Set_Max_Health(int max_health) { this->max_health = max_health; }
-void Base::Set_Health(int health) { this->health = health; }
+bool Base::Get_Is_Destroyed() const { return this->is_destroyed; }
 
 void Base::Set_Is_Destroyed(bool is_destroyed) { this->is_destroyed = is_destroyed; }
+
+int Base::Get_Max_Health() const { return this->max_health; }
+
+void Base::Set_Max_Health(int max_health) { this->max_health = max_health; }
+
+int Base::Get_Health() const { return this->health; }
+
+void Base::Set_Health(int health) { this->health = health; }
